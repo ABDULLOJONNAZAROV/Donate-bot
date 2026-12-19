@@ -1340,7 +1340,7 @@ def _button_style(text="", action=""):
         return "success"
 
     if action_text.startswith("https://t.me/"):
-    return None
+        return None
       
 
     # Destructive/cancel intent takes priority if both kinds of words appear.
