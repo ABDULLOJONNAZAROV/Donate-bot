@@ -1366,28 +1366,23 @@ def _button_style(text="", action=""):
 
 
 def _style_inline_button(button):
-    """Apply a supported Telegram button style when the installed aiogram exposes it."""
-    fields = getattr(InlineKeyboardButton, "model_fields", {})
-    if "style" not in fields:
-        return button
-    # Keep an explicit style (e.g. the red Mini App button) instead of
-    # overwriting it while the keyboard is normalized.
-style = getattr(button, "style", None)
-if style is None:
-    style = _button_style(
-        getattr(button, "text", ""),
-        getattr(button, "callback_data", "") or getattr(button, "url", "") or
-        ("web_app" if getattr(button, "web_app", None) else ""),
-    )
-    try:
-        return button.model_copy(update={"style": style})
-    except Exception:
-        try:
-            button.style = style
-        except Exception:
-            pass
+    if "style" not in InlineKeyboardButton.model_fields:
         return button
 
+    style = getattr(button, "style", None)
+
+    if style is None:
+        style = _button_style(
+            getattr(button, "text", ""),
+            getattr(button, "callback_data", "") or
+            getattr(button, "url", "") or
+            ("web_app" if getattr(button, "web_app", None) else "")
+        )
+
+    if style is None:
+        return button
+
+    return button.model_copy(update={"style": style})
 
 def reply_btn(text, **kwargs):
     """Build a reply-keyboard button with a color when supported by aiogram/Bot API."""
