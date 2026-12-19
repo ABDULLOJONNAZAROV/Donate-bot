@@ -1321,10 +1321,25 @@ def _button_style(text="", action=""):
 
     # DONATEX home-menu colors are intentional: red for game/store discovery,
     # green for core account actions, neutral for outbound channel links.
-    if action_text in {"popular", "allp:0", "game:ff_cis", "game:ff_id", "game:pubg_us", "tg_stars"}:
-        return "danger"
-    if action_text in {"balance", "my_orders", "profile", "support"}:
-        return "success"
+    # РАНГҲОИ МЕНЮИ АСОСИИ DONATEX
+red_buttons = {
+    "popular", "allp:0", "game:ff_cis",
+    "game:ff_id", "game:pubg_us", "tg_stars",
+    "extra_services", "free_diamonds", "ff_sens"
+}
+
+green_buttons = {
+    "balance", "my_orders", "profile", "support"
+}
+
+if action_text in red_buttons:
+    return "danger"
+
+if action_text in green_buttons:
+    return "success"
+
+if action_text.startswith("https://t.me/"):
+    return "primary"
 
     # Destructive/cancel intent takes priority if both kinds of words appear.
     danger_label_stems = (
