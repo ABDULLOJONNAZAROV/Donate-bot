@@ -1326,12 +1326,20 @@ def _button_style(text="", action=""):
     red_buttons = {
         "popular", "allp:0", "game:ff_cis",
         "game:ff_id", "game:pubg_us", "tg_stars",
-        "extra_services", "free_diamonds", "ff_sens"
+        "ff_sens"
     }
 
     green_buttons = {
         "balance", "my_orders", "profile", "support"
     }
+
+    blue_buttons = {
+    "extra_services",
+    "free_diamonds"
+}
+
+if action_text in blue_buttons:
+    return "primary"
 
     if action_text in red_buttons:
         return "danger"
