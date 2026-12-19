@@ -1340,7 +1340,7 @@ def _button_style(text="", action=""):
         return "success"
 
     if action_text.startswith("https://t.me/"):
-        return "primary"
+    return None
       
 
     # Destructive/cancel intent takes priority if both kinds of words appear.
@@ -1372,7 +1372,9 @@ def _style_inline_button(button):
         return button
     # Keep an explicit style (e.g. the red Mini App button) instead of
     # overwriting it while the keyboard is normalized.
-    style = getattr(button, "style", None) or _button_style(
+style = getattr(button, "style", None)
+if style is None:
+    style = _button_style(
         getattr(button, "text", ""),
         getattr(button, "callback_data", "") or getattr(button, "url", "") or
         ("web_app" if getattr(button, "web_app", None) else ""),
